@@ -1,0 +1,639 @@
+/* =========================================================
+   FOREVER US - ENDING.CSS
+   PART 1
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* ---------------- BACKGROUND ---------------- */
+
+.background{
+    position:fixed;
+    inset:0;
+    background:url("../assets/images/background.png") center center/cover no-repeat;
+    filter:brightness(.45);
+    z-index:-20;
+}
+
+/* ---------------- SPARKLES ---------------- */
+
+.sparkles{
+
+    position:fixed;
+    inset:0;
+
+    background:url("../assets/images/sparkles.png");
+
+    background-size:700px;
+
+    opacity:.18;
+
+    animation:sparkle 7s ease-in-out infinite;
+
+    pointer-events:none;
+
+    z-index:-19;
+
+}
+
+/* ---------------- LAYERS ---------------- */
+
+#stars,
+#hearts,
+#particles{
+
+    position:fixed;
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+/* ---------------- MAIN SCENE ---------------- */
+
+#scene{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding-top:25px;
+
+    animation:cameraZoom 30s linear forwards;
+
+}
+
+/* ---------------- COUPLE ---------------- */
+
+#couple{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transform:translateY(20px);
+
+}
+
+#couple img{
+
+    width:min(430px,65vw);
+
+    max-height:75vh;
+
+    height:auto;
+
+    object-fit:contain;
+
+    position:relative;
+
+    z-index:5;
+
+    filter:
+        drop-shadow(0 0 15px rgba(255,180,220,.8))
+        drop-shadow(0 0 50px rgba(255,180,220,.5));
+
+    animation:coupleFloat 5s ease-in-out infinite;
+
+}
+
+/* ---------------- GLOW ---------------- */
+
+.glow{
+
+    position:absolute;
+
+    width:520px;
+    height:520px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,210,235,.85),
+    rgba(255,170,220,.25),
+    transparent 70%);
+
+    filter:blur(45px);
+
+    animation:glowPulse 3.2s ease-in-out infinite;
+
+}
+
+/* ---------------- POPUP ---------------- */
+
+#popup{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:6%;
+
+    transform:translateX(-50%);
+
+    width:min(560px,90vw);
+
+    padding:28px;
+
+    border-radius:22px;
+
+    color:#fff;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.10);
+
+    border:1px solid rgba(255,255,255,.22);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.35);
+
+    opacity:0;
+
+    z-index:25;
+
+}
+
+#popup h1{
+
+    font-size:2rem;
+
+    margin-bottom:15px;
+
+}
+
+#popup p{
+
+    line-height:1.8;
+
+    color:#f4f4f4;
+
+}
+
+/* ---------------- MESSAGE ---------------- */
+
+#message{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:clamp(20px,2vw,30px);
+
+    padding:20px;
+
+    z-index:15;
+
+}
+
+#message p{
+
+    opacity:0;
+
+    transform:translateY(25px);
+
+    transition:.8s;
+
+}
+
+/* ---------------- FADE ---------------- */
+
+#fade{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#000;
+
+    opacity:0;
+
+    z-index:90;
+
+}
+
+/* ---------------- FINAL ---------------- */
+
+#final{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:clamp(34px,4vw,62px);
+
+    font-weight:700;
+
+    opacity:0;
+
+    z-index:95;
+
+    text-shadow:
+    0 0 15px #ff9ecf,
+    0 0 30px #fff;
+
+}
+
+/* =========================================================
+   PART 2
+========================================================= */
+
+/* ---------------- GENERATED OBJECTS ---------------- */
+
+.star{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 6px rgba(255,255,255,.9),
+        0 0 14px rgba(255,255,255,.5);
+
+}
+
+.heart{
+
+    position:absolute;
+
+    color:#ff7fb7;
+
+    font-size:20px;
+
+    text-shadow:
+        0 0 12px rgba(255,120,180,.8),
+        0 0 25px rgba(255,120,180,.35);
+
+}
+
+.particle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 25px rgba(255,255,255,.45);
+
+}
+
+/* ---------------- KEYFRAMES ---------------- */
+
+@keyframes sparkle{
+
+    0%{
+
+        opacity:.08;
+
+    }
+
+    50%{
+
+        opacity:.35;
+
+    }
+
+    100%{
+
+        opacity:.08;
+
+    }
+
+}
+
+@keyframes glowPulse{
+
+    0%{
+
+        transform:scale(.95);
+
+        opacity:.55;
+
+    }
+
+    50%{
+
+        transform:scale(1.12);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(.95);
+
+        opacity:.55;
+
+    }
+
+}
+
+@keyframes coupleFloat{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+@keyframes cameraZoom{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.18);
+
+    }
+
+}
+
+@keyframes popupShow{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateX(-50%)
+        translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateX(-50%)
+        translateY(0);
+
+    }
+
+}
+
+@keyframes popupHide{
+
+    from{
+
+        opacity:1;
+
+        transform:
+        translateX(-50%)
+        translateY(0);
+
+    }
+
+    to{
+
+        opacity:0;
+
+        transform:
+        translateX(-50%)
+        translateY(45px);
+
+    }
+
+}
+
+@keyframes starFlash{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(2.3);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes heartFloat{
+
+    from{
+
+        transform:
+        translateY(0)
+        scale(.7)
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    10%{
+
+        opacity:1;
+
+    }
+
+    85%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+        translateY(-115vh)
+        scale(1.5)
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes particleFloat{
+
+    from{
+
+        transform:translate(0,0);
+
+        opacity:0;
+
+    }
+
+    25%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+        translate(var(--x),var(--y));
+
+        opacity:0;
+
+    }
+
+}
+
+/* ---------------- STATES ---------------- */
+
+#message p.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+#fade.show{
+
+    opacity:1;
+
+    transition:4s ease;
+
+}
+
+#final.show{
+
+    opacity:1;
+
+    transition:2.5s ease;
+
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media(max-width:768px){
+
+    #couple img{
+
+        width:75vw;
+
+    }
+
+    .glow{
+
+        width:78vw;
+        height:78vw;
+
+    }
+
+    #popup{
+
+        width:90vw;
+
+        padding:24px;
+
+    }
+
+    #popup h1{
+
+        font-size:1.6rem;
+
+    }
+
+    #popup p{
+
+        font-size:1rem;
+
+    }
+
+    #message{
+
+        font-size:22px;
+
+    }
+
+    #final{
+
+        font-size:42px;
+
+    }
+
+}

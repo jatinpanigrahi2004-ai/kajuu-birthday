@@ -1,0 +1,165 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffd6ea;
+}
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url("../images/background.png") center/cover no-repeat;
+    z-index:-2;
+}
+
+.title{
+    position:absolute;
+    top:50px;
+    color:#ff2f7d;
+    font-size:45px;
+    text-shadow:0 0 20px white;
+    animation:fadeDown 1s ease;
+}
+
+.subtitle{
+    position:absolute;
+    top:120px;
+    color:#8a0058;
+    font-size:22px;
+    animation:floatText 2s infinite;
+}
+
+.cake-box{
+    position:relative;
+    width:420px;
+    animation:pop 1s ease;
+}
+
+#cake{
+    width:100%;
+    cursor:pointer;
+    transition:.4s;
+    filter:drop-shadow(0 0 25px rgba(255,100,180,.6));
+}
+
+#cake:hover{
+    transform:scale(1.05);
+}
+
+.flame{
+    position:absolute;
+    width:32px;
+    animation:flicker .25s infinite alternate;
+}
+
+.flame1{
+    top:18px;
+    left:88px;
+}
+
+.flame2{
+    top:8px;
+    left:154px;
+}
+
+.flame3{
+    top:18px;
+    left:223px;
+}
+
+.flame4{
+    top:8px;
+    left:292px;
+}
+
+.smoke{
+    position:absolute;
+    width:38px;
+    opacity:0;
+}
+
+.smoke1{top:10px;left:88px;}
+.smoke2{top:0px;left:154px;}
+.smoke3{top:10px;left:223px;}
+.smoke4{top:0px;left:292px;}
+
+@keyframes flicker{
+
+0%{
+transform:scale(1) rotate(-2deg);
+}
+
+100%{
+transform:scale(1.15) rotate(2deg);
+}
+
+}
+
+@keyframes floatText{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+}
+
+@keyframes pop{
+
+0%{
+transform:scale(.5);
+opacity:0;
+}
+
+100%{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+@keyframes fadeDown{
+
+0%{
+opacity:0;
+transform:translateY(-50px);
+}
+
+100%{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes smokeRise{
+
+0%{
+opacity:0;
+transform:translateY(0) scale(.8);
+}
+
+40%{
+opacity:1;
+}
+
+100%{
+opacity:0;
+transform:translateY(-120px) scale(1.8);
+}
+
+}

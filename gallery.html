@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Memories ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(135deg,#ff9ad5,#ffc5d8,#dcb5ff);
+
+overflow:hidden;
+
+font-family:Arial,sans-serif;
+
+}
+
+.container{
+
+width:90%;
+max-width:350px;
+
+height:520px;
+
+background:white;
+
+border-radius:25px;
+
+padding:15px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+
+text-align:center;
+
+}
+
+h1{
+
+color:#ff4d88;
+
+margin-bottom:15px;
+
+}
+
+img{
+
+width:100%;
+
+height:400px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+transition:opacity 1s ease;
+
+}
+
+p{
+
+margin-top:12px;
+
+font-size:18px;
+
+font-weight:bold;
+
+color:#555;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️‍🩹 My Beautiful Memories Of Yours</h1>
+
+<img id="photo" src="assets/images/1.jpeg">
+
+<p>Every picture tells our story ❤️</p>
+
+</div>
+
+<script>
+
+const photos = [
+"assets/images/1.jpeg",
+"assets/images/2.jpeg",
+"assets/images/3.jpeg",
+"assets/images/4.jpeg",
+"assets/images/5.jpeg",
+"assets/images/6.jpeg",
+"assets/images/7.jpeg",
+"assets/images/8.jpeg",
+"assets/images/9.jpeg"
+];
+
+let index=0;
+
+const photo=document.getElementById("photo");
+
+setInterval(()=>{
+
+photo.style.opacity=0;
+
+setTimeout(()=>{
+
+index++;
+
+if(index>=photos.length){
+
+window.location.href="final.html";
+
+return;
+
+}
+
+photo.src=photos[index];
+
+photo.style.opacity=1;
+
+},800);
+
+},3000);
+
+</script>
+
+</body>
+
+</html>

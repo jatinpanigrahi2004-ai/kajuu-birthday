@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Love Letter</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💌 A Letter For You</h1>
+
+<p id="typing"></p>
+
+<button onclick="nextPage()">See Our Memories 📸</button>
+
+</div>
+
+<script>
+
+const text =
+"Happy Birthday ❤️ Every moment with you is special. Thank you for making my life happier. I hope this little surprise makes you smile today.";
+
+let i = 0;
+
+function type(){
+
+if(i < text.length){
+
+document.getElementById("typing").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(type,40);
+
+}
+
+}
+
+type();
+
+function nextPage() {
+    window.location.href = "gallery.html";
+}
+</script>
+<script src="js/effects.js"></script>
+</body>
+
+</html>
